@@ -1,0 +1,44 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button } from 'react-native';
+
+export default function App() {
+  const [w, setW] = useState('');
+  const [h, setH] = useState('');
+  const [bmi, setBmi] = useState('');
+
+  const calc = () => {
+    if (w && h) {
+      const m = parseFloat(h) / 100;
+      const result = (parseFloat(w) / (m * m)).toFixed(2);
+      setBmi(result);
+    } else {
+      setBmi('Enter weight and height');
+    }
+  };
+
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text style={{ fontSize: 22, marginBottom: 20 }}>BMI Calculator</Text>
+
+      <TextInput
+        placeholder="Weight (kg)"
+        keyboardType="numeric"
+        value={w}
+        onChangeText={setW}
+        style={{ borderWidth: 1, width: 200, marginBottom: 10, padding: 5 }}
+      />
+
+      <TextInput
+        placeholder="Height (cm)"
+        keyboardType="numeric"
+        value={h}
+        onChangeText={setH}
+        style={{ borderWidth: 1, width: 200, marginBottom: 10, padding: 5 }}
+      />
+
+      <Button title="Calculate" onPress={calc} />
+
+      <Text style={{ marginTop: 15, fontSize: 18 }}>Your BMI: {bmi}</Text>
+    </View>
+  );
+}
